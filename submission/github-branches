@@ -1,0 +1,14 @@
+$ git branch -a -vv
+  bug-fix-revert                d1d33e8 [origin/bug-fix-revert] Revert "Fix typo 'Addtional' -> 'Additional' in simple-interest.sh header"
+  bug-fix-typo                  6e65498 [origin/bug-fix-typo] Fix typo 'Addtional' -> 'Additional' in simple-interest.sh header
+* main                          37099b2 [origin/main] Add submission evidence: fork check, branch merge, revert PR and script tests
+  remotes/origin/HEAD           -> origin/main
+  remotes/origin/bug-fix-revert d1d33e8 Revert "Fix typo 'Addtional' -> 'Additional' in simple-interest.sh header"
+  remotes/origin/bug-fix-typo   6e65498 Fix typo 'Addtional' -> 'Additional' in simple-interest.sh header
+  remotes/origin/main           37099b2 Add submission evidence: fork check, branch merge, revert PR and script tests
+
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
