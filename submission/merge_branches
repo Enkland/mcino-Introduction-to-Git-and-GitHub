@@ -1,0 +1,57 @@
+$ git checkout -b bug-fix-typo
+Switched to a new branch 'bug-fix-typo'
+
+$ grep -n 'Addtional' simple-interest.sh
+6:# Addtional Authors:
+
+$ sed -i 's/# Addtional Authors:/# Additional Authors:/' simple-interest.sh
+
+$ git diff
+diff --git a/simple-interest.sh b/simple-interest.sh
+index fab23fd..a2b4ced 100755
+--- a/simple-interest.sh
++++ b/simple-interest.sh
+@@ -3,7 +3,7 @@
+ # Do not use this in production. Sample purpose only.
+ 
+ # Author: Upkar Lidder (IBM)
+-# Addtional Authors:
++# Additional Authors:
+ # Enkland
+ 
+ # Input:
+
+$ git add simple-interest.sh
+
+$ git commit -m "Fix typo 'Addtional' -> 'Additional' in simple-interest.sh header"
+[bug-fix-typo 6e65498] Fix typo 'Addtional' -> 'Additional' in simple-interest.sh header
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+$ git push -u origin bug-fix-typo
+remote: 
+remote: Create a pull request for 'bug-fix-typo' on GitHub by visiting:        
+remote:      https://github.com/Enkland/mcino-Introduction-to-Git-and-GitHub/pull/new/bug-fix-typo        
+remote: 
+To https://github.com/Enkland/mcino-Introduction-to-Git-and-GitHub.git
+ * [new branch]      bug-fix-typo -> bug-fix-typo
+branch 'bug-fix-typo' set up to track 'origin/bug-fix-typo'.
+
+$ git checkout main
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+
+$ git merge bug-fix-typo
+Updating ea5dc90..6e65498
+Fast-forward
+ simple-interest.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+$ git push origin main
+To https://github.com/Enkland/mcino-Introduction-to-Git-and-GitHub.git
+   ea5dc90..6e65498  main -> main
+
+$ git log --oneline -3
+6e65498 Fix typo 'Addtional' -> 'Additional' in simple-interest.sh header
+ea5dc90 Add Simple Interest Calculator docs, Apache 2.0 license, code of conduct, contributing guide and validated script
+ad95b0a Create close_pr.yml
+

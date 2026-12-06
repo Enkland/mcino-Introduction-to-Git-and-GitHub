@@ -1,0 +1,11 @@
+$ curl -s https://api.github.com/repos/Enkland/mcino-Introduction-to-Git-and-GitHub | jq '{full_name, fork, owner: .owner.login, parent: .parent.full_name}'
+{
+  "full_name": "Enkland/mcino-Introduction-to-Git-and-GitHub",
+  "fork": true,
+  "owner": "Enkland",
+  "parent": "ibm-developer-skills-network/mcino-Introduction-to-Git-and-GitHub"
+}
+
+$ curl -s https://api.github.com/repos/Enkland/mcino-Introduction-to-Git-and-GitHub | jq '.parent.full_name'
+"ibm-developer-skills-network/mcino-Introduction-to-Git-and-GitHub"
+

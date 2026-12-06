@@ -1,0 +1,37 @@
+$ git checkout -b bug-fix-revert
+Switched to a new branch 'bug-fix-revert'
+
+$ git revert --no-edit HEAD
+[bug-fix-revert d1d33e8] Revert "Fix typo 'Addtional' -> 'Additional' in simple-interest.sh header"
+ Date: Sun Dec 6 22:57:35 2026 +0400
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+$ git push -u origin bug-fix-revert
+remote: 
+remote: Create a pull request for 'bug-fix-revert' on GitHub by visiting:        
+remote:      https://github.com/Enkland/mcino-Introduction-to-Git-and-GitHub/pull/new/bug-fix-revert        
+remote: 
+To https://github.com/Enkland/mcino-Introduction-to-Git-and-GitHub.git
+ * [new branch]      bug-fix-revert -> bug-fix-revert
+branch 'bug-fix-revert' set up to track 'origin/bug-fix-revert'.
+
+$ gh pr create --repo Enkland/mcino-Introduction-to-Git-and-GitHub --base main --head bug-fix-revert --title "Revert typo fix in simple-interest.sh" --body "Reverts commit 6e65498 (bug-fix-typo) using git revert, as required by the final project's revert task."
+https://github.com/Enkland/mcino-Introduction-to-Git-and-GitHub/pull/1
+
+$ curl -s https://api.github.com/repos/Enkland/mcino-Introduction-to-Git-and-GitHub/pulls/1 | jq '{number,title,state,html_url,head_repo: .head.repo.full_name, head_branch: .head.ref, base_repo: .base.repo.full_name}'
+{
+  "number": 1,
+  "title": "Revert typo fix in simple-interest.sh",
+  "state": "open",
+  "html_url": "https://github.com/Enkland/mcino-Introduction-to-Git-and-GitHub/pull/1",
+  "head_repo": "Enkland/mcino-Introduction-to-Git-and-GitHub",
+  "head_branch": "bug-fix-revert",
+  "base_repo": "Enkland/mcino-Introduction-to-Git-and-GitHub"
+}
+
+$ curl -s https://api.github.com/repos/Enkland/mcino-Introduction-to-Git-and-GitHub/pulls/1/commits | jq '.[] | {sha: .sha[0:7], message: .commit.message}'
+{
+  "sha": "d1d33e8",
+  "message": "Revert \"Fix typo 'Addtional' -> 'Additional' in simple-interest.sh header\"\n\nThis reverts commit 6e65498bf4b6ef2af47bc4355467c578bbd575a0."
+}
+

@@ -1,0 +1,34 @@
+$ git ls-files -s simple-interest.sh
+100755 a2b4ced48baf60d26ee08d5cedef835247bf5cbf 0	simple-interest.sh
+(exit status: 0)
+
+$ printf '1000\n5\n2\n' | ./simple-interest.sh
+Enter the principal:
+Enter rate of interest per year:
+Enter time period in years:
+Simple Interest: 100.00
+Total Amount: 1100.00
+(exit status: 0)
+
+$ printf '2000\n4\n3\n' | ./simple-interest.sh
+Enter the principal:
+Enter rate of interest per year:
+Enter time period in years:
+Simple Interest: 240.00
+Total Amount: 2240.00
+(exit status: 0)
+
+$ printf '1000\nabc\n2\n' | ./simple-interest.sh
+Enter the principal:
+Enter rate of interest per year:
+Enter time period in years:
+Error: rate must be a non-negative number (got 'abc').
+(exit status: 1)
+
+$ printf '1000\n5\n-2\n' | ./simple-interest.sh
+Enter the principal:
+Enter rate of interest per year:
+Enter time period in years:
+Error: time must be a non-negative number (got '-2').
+(exit status: 1)
+
