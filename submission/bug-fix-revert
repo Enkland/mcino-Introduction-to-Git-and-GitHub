@@ -35,3 +35,20 @@ $ curl -s https://api.github.com/repos/Enkland/mcino-Introduction-to-Git-and-Git
   "message": "Revert \"Fix typo 'Addtional' -> 'Additional' in simple-interest.sh header\"\n\nThis reverts commit 6e65498bf4b6ef2af47bc4355467c578bbd575a0."
 }
 
+
+# ---- Pull request to the original IBM repository (upstream) ----
+
+$ gh pr create --repo ibm-developer-skills-network/mcino-Introduction-to-Git-and-GitHub --base main --head Enkland:bug-fix-revert --title "Revert typo fix in simple-interest.sh" --body "Final project: bug-fix-revert branch, which reverts the bug-fix-typo commit (6e65498) using git revert."
+https://github.com/ibm-developer-skills-network/mcino-Introduction-to-Git-and-GitHub/pull/14431
+
+$ curl -s https://api.github.com/repos/ibm-developer-skills-network/mcino-Introduction-to-Git-and-GitHub/pulls/14431 | jq '{number,title,state,html_url,head_repo: .head.repo.full_name, head_branch: .head.ref, base_repo: .base.repo.full_name}'
+{
+  "number": 14431,
+  "title": "Revert typo fix in simple-interest.sh",
+  "state": "open",
+  "html_url": "https://github.com/ibm-developer-skills-network/mcino-Introduction-to-Git-and-GitHub/pull/14431",
+  "head_repo": "Enkland/mcino-Introduction-to-Git-and-GitHub",
+  "head_branch": "bug-fix-revert",
+  "base_repo": "ibm-developer-skills-network/mcino-Introduction-to-Git-and-GitHub"
+}
+
